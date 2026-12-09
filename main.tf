@@ -27,5 +27,14 @@ resource "aws_db_proxy" "db_proxies" {
       username                  = auth.value.username
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

@@ -24,6 +24,10 @@ Optional:
         - iam_auth (optional)
         - secret_arn (optional)
         - username (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -49,6 +53,11 @@ EOT
       secret_arn                = optional(string)
       username                  = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 13 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
